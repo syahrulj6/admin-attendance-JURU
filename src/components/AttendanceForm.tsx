@@ -10,6 +10,19 @@ interface AttendanceFormProps {
   onCancel?: () => void;
 }
 
+const padDatePart = (value: number) => value.toString().padStart(2, '0');
+
+const getCurrentAttendanceDefaults = () => {
+  const now = new Date();
+  const currentTime = `${padDatePart(now.getHours())}:${padDatePart(now.getMinutes())}`;
+
+  return {
+    attendanceDate: `${now.getFullYear()}-${padDatePart(now.getMonth() + 1)}-${padDatePart(now.getDate())}`,
+    checkIn: currentTime,
+    checkOut: currentTime,
+  };
+};
+
 export default function AttendanceForm({ onSubmit, initialData, isLoading = false, onCancel }: AttendanceFormProps) {
   const {
     register,
@@ -26,7 +39,7 @@ export default function AttendanceForm({ onSubmit, initialData, isLoading = fals
           checkIn: initialData.checkIn,
           checkOut: initialData.checkOut,
         }
-      : undefined,
+      : getCurrentAttendanceDefaults(),
   });
 
   return (
@@ -81,7 +94,16 @@ export default function AttendanceForm({ onSubmit, initialData, isLoading = fals
           <label htmlFor="checkIn" className="form-label">
             Jam Masuk <span className="text-danger">*</span>
           </label>
-          <input {...register('checkIn')} type="time" className={`form-control ${errors.checkIn ? 'is-invalid' : ''}`} id="checkIn" />
+          <input
+            {...register('checkIn')}
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]{2}:[0-9]{2}"
+            maxLength={5}
+            placeholder="HH:MM"
+            className={`form-control ${errors.checkIn ? 'is-invalid' : ''}`}
+            id="checkIn"
+          />
           {errors.checkIn && <div className="invalid-feedback d-block">{errors.checkIn.message}</div>}
         </div>
 
@@ -89,7 +111,16 @@ export default function AttendanceForm({ onSubmit, initialData, isLoading = fals
           <label htmlFor="checkOut" className="form-label">
             Jam Keluar <span className="text-danger">*</span>
           </label>
-          <input {...register('checkOut')} type="time" className={`form-control ${errors.checkOut ? 'is-invalid' : ''}`} id="checkOut" />
+          <input
+            {...register('checkOut')}
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]{2}:[0-9]{2}"
+            maxLength={5}
+            placeholder="HH:MM"
+            className={`form-control ${errors.checkOut ? 'is-invalid' : ''}`}
+            id="checkOut"
+          />
           {errors.checkOut && <div className="invalid-feedback d-block">{errors.checkOut.message}</div>}
         </div>
 
