@@ -515,6 +515,26 @@ textarea.form-control {
   padding: 1.05rem;
 }
 
+.stat-card:nth-child(1) {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.stat-card:nth-child(2) {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+}
+
+.stat-card:nth-child(3) {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.stat-card:nth-child(4) {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
 .stat-card-label {
   margin-bottom: 0.45rem;
   color: var(--admin-muted);
@@ -752,18 +772,18 @@ textarea.form-control {
 }
 
 .badge.bg-light {
-  color: #fff !important;
-  background-color: var(--bs-primary) !important;
+  color: #475569 !important;
+  background-color: #f1f5f9 !important;
 }
 
 .badge.bg-success {
-  color: #fff !important;
-  background-color: var(--bs-primary) !important;
+  color: #047857 !important;
+  background-color: #d1fae5 !important;
 }
 
 .badge.bg-warning {
-  color: #fff !important;
-  background-color: var(--bs-primary) !important;
+  color: #b45309 !important;
+  background-color: #fef3c7 !important;
 }
 
 .action-btn {

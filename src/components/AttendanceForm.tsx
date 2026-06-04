@@ -96,11 +96,8 @@ export default function AttendanceForm({ onSubmit, initialData, isLoading = fals
           </label>
           <input
             {...register('checkIn')}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]{2}:[0-9]{2}"
-            maxLength={5}
-            placeholder="HH:MM"
+            type="time"
+            step={60}
             className={`form-control ${errors.checkIn ? 'is-invalid' : ''}`}
             id="checkIn"
           />
@@ -113,11 +110,8 @@ export default function AttendanceForm({ onSubmit, initialData, isLoading = fals
           </label>
           <input
             {...register('checkOut')}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]{2}:[0-9]{2}"
-            maxLength={5}
-            placeholder="HH:MM"
+            type="time"
+            step={60}
             className={`form-control ${errors.checkOut ? 'is-invalid' : ''}`}
             id="checkOut"
           />
