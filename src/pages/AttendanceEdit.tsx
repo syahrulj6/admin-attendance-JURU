@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import PageMeta from '../components/PageMeta';
 import DashboardLayout from '../layouts/DashboardLayout';
 import AttendanceForm from '../components/AttendanceForm';
 import { getAttendanceById, updateAttendance } from '../lib/storage';
@@ -40,6 +41,7 @@ export default function AttendanceEdit() {
   if (!attendance) {
     return (
       <DashboardLayout>
+        <PageMeta title="Data Tidak Ditemukan" description="Data absensi yang dicari tidak tersedia." />
         <div className="alert alert-danger d-flex align-items-center" role="alert">
           <AlertCircle size={20} className="me-2" />
           <div>
@@ -52,6 +54,7 @@ export default function AttendanceEdit() {
 
   return (
     <DashboardLayout>
+      <PageMeta title="Edit Absensi" description="Perbarui data absensi karyawan yang sudah tersimpan agar tetap akurat dan konsisten." />
       <div className="row justify-content-center">
         <div className="col-12 col-xl-10">
           <div className="page-header-card mb-4">

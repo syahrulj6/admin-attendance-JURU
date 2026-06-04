@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import PageMeta from '../components/PageMeta';
 import DashboardLayout from '../layouts/DashboardLayout';
 import AttendanceTable from '../components/AttendanceTable';
 import Pagination from '../components/Pagination';
@@ -60,6 +61,7 @@ export default function AttendanceList() {
 
   return (
     <DashboardLayout>
+      <PageMeta title="Dashboard Absensi" description="Lihat ringkasan data absensi karyawan, statistik hari ini, dan daftar catatan yang tersimpan." />
       <div className="stat-grid">
         <div className="stat-card">
           <div className="stat-card-label">Total Data</div>

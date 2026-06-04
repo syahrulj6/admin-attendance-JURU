@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import PageMeta from '../components/PageMeta';
 import DashboardLayout from '../layouts/DashboardLayout';
 import AttendanceForm from '../components/AttendanceForm';
 import { createAttendance } from '../lib/storage';
@@ -27,6 +28,7 @@ export default function AttendanceCreate() {
 
   return (
     <DashboardLayout>
+      <PageMeta title="Tambah Absensi" description="Buat data absensi baru untuk karyawan dengan informasi yang lengkap dan mudah ditinjau kembali." />
       <div className="row justify-content-center create-attendance-page">
         <div className="col-12 col-xl-10">
           <div className="page-header-card mb-4">
