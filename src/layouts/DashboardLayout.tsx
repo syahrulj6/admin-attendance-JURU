@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { CalendarDays, ClipboardCheck, LayoutDashboard, Menu, PanelLeftClose, PanelLeftOpen, Plus, X } from 'lucide-react';
+import { CalendarDays, ClipboardCheck, LayoutDashboard, Menu, Plus, X } from 'lucide-react';
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -63,10 +63,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <header className="app-topbar">
           <div className="topbar-title-group">
             <button type="button" className="sidebar-toggle btn btn-light d-md-none" onClick={() => setSidebarOpen((current) => !current)} aria-label="Buka sidebar">
-              <Menu size={24} />
+              <Menu size={18} />
             </button>
             <button type="button" className="sidebar-toggle btn btn-light d-none d-md-inline-flex" onClick={() => setSidebarCollapsed((current) => !current)} aria-label={sidebarCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}>
-              {sidebarCollapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
+              <Menu size={18} />
             </button>
             <div>
               <p className="topbar-kicker">Panel Operasional</p>
@@ -74,7 +74,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
           </div>
 
-          <Link to="/create" className="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm" onClick={closeSidebar}>
+          <Link to="/create" className="topbar-create-btn btn btn-primary shadow-sm" onClick={closeSidebar}>
             <Plus size={18} />
             Tambah Absensi
           </Link>
