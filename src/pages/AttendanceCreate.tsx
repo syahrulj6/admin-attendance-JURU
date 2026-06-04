@@ -27,7 +27,7 @@ export default function AttendanceCreate() {
 
   return (
     <DashboardLayout>
-      <div className="row justify-content-center">
+      <div className="row justify-content-center create-attendance-page">
         <div className="col-12 col-xl-10">
           <div className="page-header-card mb-4">
             <button className="btn btn-light btn-sm mb-3" onClick={() => navigate('/')}>

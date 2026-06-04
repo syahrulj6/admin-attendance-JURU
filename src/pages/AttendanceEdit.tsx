@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import DashboardLayout from '../layouts/DashboardLayout';
@@ -10,29 +10,16 @@ import { ArrowLeft, AlertCircle, SquarePen } from 'lucide-react';
 
 export default function AttendanceEdit() {
   const { id } = useParams<{ id: string }>();
-  const [attendance, setAttendance] = useState<Attendance | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [pageLoading, setPageLoading] = useState(true);
   const navigate = useNavigate();
+  const attendance = useMemo<Attendance | undefined>(() => (id ? getAttendanceById(id) : undefined), [id]);
 
   useEffect(() => {
-    if (!id) return;
-
-    try {
-      const data = getAttendanceById(id);
-      if (data) {
-        setAttendance(data);
-      } else {
-        toast.error('Data absensi tidak ditemukan');
-        navigate('/');
-      }
-    } catch (error) {
-      toast.error('Gagal memuat data absensi');
-      console.error(error);
-    } finally {
-      setPageLoading(false);
+    if (!attendance) {
+      toast.error('Data absensi tidak ditemukan');
+      navigate('/');
     }
-  }, [id, navigate]);
+  }, [attendance, navigate]);
 
   const handleSubmit = async (data: AttendanceFormData) => {
     if (!id) return;
@@ -49,18 +36,6 @@ export default function AttendanceEdit() {
       setIsLoading(false);
     }
   };
-
-  if (pageLoading) {
-    return (
-      <DashboardLayout>
-        <div className="text-center py-5">
-          <div className="spinner-border text-primary" role="status">
-            <span className="visually-hidden">Memuat...</span>
-          </div>
-        </div>
-      </DashboardLayout>
-    );
-  }
 
   if (!attendance) {
     return (

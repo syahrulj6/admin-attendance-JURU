@@ -52,26 +52,32 @@ export default function AttendanceTable({ data, onDelete, isLoading = false }: A
         <tbody>
           {data.map((record, index) => (
             <tr key={record.id}>
-              <td className="text-center text-muted small">{index + 1}</td>
-              <td className="fw-semibold">{record.name}</td>
-              <td className="small text-muted">{record.address}</td>
-              <td className="text-center">
+              <td className="text-center text-muted small" data-label="#">
+                {index + 1}
+              </td>
+              <td className="fw-semibold employee-name-cell" data-label="Nama">
+                {record.name}
+              </td>
+              <td className="small text-muted address-cell" data-label="Alamat">
+                {record.address}
+              </td>
+              <td className="text-center" data-label="Jenis Kelamin">
                 <span className="badge bg-light text-dark">{genderLabels[record.gender]}</span>
               </td>
-              <td className="text-center">
+              <td className="text-center" data-label="Tanggal">
                 {new Date(record.attendanceDate).toLocaleDateString('id-ID', {
                   year: 'numeric',
                   month: 'short',
                   day: 'numeric',
                 })}
               </td>
-              <td className="text-center">
+              <td className="text-center" data-label="Jam Masuk">
                 <span className="badge bg-success">{record.checkIn}</span>
               </td>
-              <td className="text-center">
+              <td className="text-center" data-label="Jam Keluar">
                 <span className="badge bg-warning text-dark">{record.checkOut}</span>
               </td>
-              <td className="text-center">
+              <td className="text-center table-actions" data-label="Aksi">
                 <Link
                   to={`/edit/${record.id}`}
                   className={`btn btn-sm btn-outline-primary me-2 action-btn ${isLoading ? 'disabled' : ''}`}

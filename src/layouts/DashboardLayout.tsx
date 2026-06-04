@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CalendarDays, ClipboardCheck, LayoutDashboard, Menu, PanelLeftClose, PanelLeftOpen, Plus, X } from 'lucide-react';
 
@@ -11,11 +11,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [location.pathname]);
-
   const shellClassName = `app-shell${sidebarOpen ? ' sidebar-open' : ''}${sidebarCollapsed ? ' sidebar-collapsed' : ''}`;
+  const closeSidebar = () => setSidebarOpen(false);
 
   return (
     <div className={shellClassName}>
@@ -36,15 +33,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </button>
         </div>
 
-        <div className="sidebar-divider" aria-hidden="true" />
-
         <nav className="sidebar-nav" aria-label="Navigasi utama">
           <div className="sidebar-section-label">Menu</div>
-          <Link to="/" className={`sidebar-link ${location.pathname === '/' ? 'active' : ''}`}>
+          <Link to="/" className={`sidebar-link ${location.pathname === '/' ? 'active' : ''}`} onClick={closeSidebar}>
             <LayoutDashboard size={18} />
             <span>Ringkasan</span>
           </Link>
-          <Link to="/create" className={`sidebar-link ${location.pathname === '/create' ? 'active' : ''}`}>
+          <Link to="/create" className={`sidebar-link ${location.pathname === '/create' ? 'active' : ''}`} onClick={closeSidebar}>
             <CalendarDays size={18} />
             <span>Input Absensi</span>
           </Link>
@@ -71,7 +66,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               <Menu size={24} />
             </button>
             <button type="button" className="sidebar-toggle btn btn-light d-none d-md-inline-flex" onClick={() => setSidebarCollapsed((current) => !current)} aria-label={sidebarCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}>
-              <Menu size={20} />
+              {sidebarCollapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
             </button>
             <div>
               <p className="topbar-kicker">Panel Operasional</p>
@@ -79,7 +74,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
           </div>
 
-          <Link to="/create" className="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm">
+          <Link to="/create" className="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm" onClick={closeSidebar}>
             <Plus size={18} />
             Tambah Absensi
           </Link>

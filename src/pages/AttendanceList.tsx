@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import DashboardLayout from '../layouts/DashboardLayout';
@@ -19,29 +19,11 @@ const sortOptions: Array<{ value: SortKey; label: string }> = [
 ];
 
 export default function AttendanceList() {
-  const [attendances, setAttendances] = useState<Attendance[]>([]);
+  const [attendances, setAttendances] = useState<Attendance[]>(() => getAttendances());
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>('attendanceDate');
   const navigate = useNavigate();
-
-  useEffect(() => {
-    loadAttendances();
-  }, []);
-
-  const loadAttendances = () => {
-    setIsLoading(true);
-    try {
-      const data = getAttendances();
-      setAttendances(data);
-      setCurrentPage(1);
-    } catch (error) {
-      toast.error('Gagal memuat data absensi');
-      console.error(error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const handleDelete = (id: string) => {
     setIsLoading(true);
